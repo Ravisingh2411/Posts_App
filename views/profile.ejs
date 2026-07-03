@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-orange-400 via-red-400 to-orange-500 p-8">
+    <div class="max-w-5xl mx-auto">
+        <div class="flex justify-end gap-3 mb-8">
+            <a href="/profile/upload"
+                class="bg-white text-orange-600 px-5 py-2 rounded-xl font-semibold shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                Upload Picture
+            </a>
+            <a href="/logout"
+                class="bg-red-600 text-white px-5 py-2 rounded-xl font-semibold shadow-md hover:bg-red-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                Logout
+            </a>
+        </div>
+        <div class="bg-white rounded-3xl shadow-2xl p-8">
+            <div class="flex items-center gap-5">
+                <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-orange-300 shadow-md">
+                    <img class="w-full h-full object-cover" src="/images/uploads/<%= user.profilepic %>" alt="">
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800">
+                        Hello, <%= user.name %>
+                    </h2>
+                    <p class="text-gray-500 mt-1">
+                        Share what's on your mind today.
+                    </p>
+                </div>
+            </div>
+            <form action="/post" method="POST" class="mt-8">
+                <textarea
+                    name="content"
+                    rows="5"
+                    placeholder="What's on your mind?"
+                    class="w-full rounded-2xl border border-gray-200 bg-orange-50 p-4 outline-none resize-none transition-all duration-300 focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-200"></textarea>
+                <button
+                    type="submit"
+                    class="mt-4 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-95 cursor-pointer">
+                    Create Post
+                </button>
+            </form>
+        </div>
+        <div class="mt-10">
+            <h3 class="text-2xl font-bold text-white mb-5">
+                Your Posts
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <% user.posts.reverse().forEach(post => { %>
+                    <div class="bg-white rounded-2xl shadow-xl p-6 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+                        <h4 class="text-orange-600 font-bold text-lg">
+                            @<%= user.username %>
+                        </h4>
+                        <p class="text-gray-700 mt-1">
+                            <%= post.content %>
+                        </p>
+                        <div class="flex items-center justify-between mt-6">
+                            <small class="text-gray-500">
+                                ❤️ <%= post.likes.length %> Likes
+                            </small>
+                            <div class="flex gap-5">
+                                <a
+                                    href="/like/<%= post._id %>"
+                                    class="text-orange-600 font-medium hover:text-red-500 transition-all duration-300">
+                                    <%= post.likes.indexOf(user._id) === -1 ? "Like" : "Unlike" %>
+                                </a>
+                                <a
+                                    href="/edit/<%= post._id %>"
+                                    class="text-gray-500 hover:text-black transition-all duration-300">
+                                    Edit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

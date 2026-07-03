@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Profile Picture</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-orange-400 via-red-400 to-orange-500 flex items-center justify-center p-6">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+            Upload Picture
+        </h1>
+        <p class="text-gray-500 mb-8">
+            Choose a profile picture to personalize your account.
+        </p>
+        <form
+            action="/upload"
+            method="POST"
+            enctype="multipart/form-data"
+            autocomplete="off"
+            class="space-y-6">
+            <input
+                type="file"
+                name="image"
+                class="w-full border border-gray-200 rounded-xl bg-orange-50 file:bg-gradient-to-r file:from-orange-500 file:to-red-500 file:text-white file:border-0 file:px-5 file:py-3 file:mr-4 file:cursor-pointer cursor-pointer">
+            <button
+                type="submit"
+                class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-95 cursor-pointer">
+                Upload Picture
+            </button>
+        </form>
+    </div>
+</body>
+</html>
